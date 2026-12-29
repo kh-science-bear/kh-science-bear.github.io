@@ -148,10 +148,11 @@ const photos=x=>x.photos?.length?`<div class="photos">${x.photos.map((p,i)=>`<a 
 function render(){
   dialog.close()
   const hash=location.hash.slice(1)
+  if(hash==='about'){location.replace('about.html');return}
   page=Object.hasOwn(intro,hash)?hash:'home'
   document.body.className='flex flex-col min-h-screen '+page
   document.title=pages[page]+'｜高雄市科普教育資源共享平台'
-  $('nav').innerHTML=Object.entries(pages).map(([k,label])=>`<a class="flex items-center" href="#${k}" ${k===page?'aria-current="page"':''}><img src="assets/nav/${k}.webp" alt="">${label}</a>`).join('')
+  $('nav').innerHTML=Object.entries(pages).map(([k,label])=>`<a class="flex items-center" href="${k==='about'?'about.html':'#'+k}" ${k===page?'aria-current="page"':''}><img src="assets/nav/${k}.webp" alt="">${label}</a>`).join('')
   $('main').innerHTML=hero()+(page==='home'?homeView():page==='map'?mapView():catalog())
   if(page==='map'){
     records()
@@ -165,7 +166,7 @@ function render(){
   }
   if(hash==='news')$('#news').scrollIntoView()
   else scrollTo(0,0)
-  if(['invite','about'].includes(hash))info(hash)
+  if(hash==='invite')info(hash)
 }
 function info(k){
   const mail=D.email?link('mailto:'+D.email+'?subject='+encodeURIComponent(pages[k]||'科普平台聯絡'),esc(D.email)):'<p>聯絡信箱尚未公布。</p>'
@@ -182,7 +183,7 @@ function sheet(x){
 document.addEventListener('click',e=>{
   const a=e.target.closest('a')
   if(a){
-    if(['#invite','#about'].includes(a.hash)&&a.getAttribute('href')===a.hash){e.preventDefault();info(a.hash.slice(1))}
+    if(a.hash==='#invite'&&a.getAttribute('href')===a.hash){e.preventDefault();info(a.hash.slice(1))}
     else if(a.getAttribute('href')==='#news'){e.preventDefault();$('#news').scrollIntoView({behavior:'smooth'})}
     else if(a.hash===location.hash&&a.hash){dialog.close();scrollTo(0,0)}
     return
