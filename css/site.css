@@ -207,3 +207,9 @@ dialog .pill[href^="mailto:"]{white-space:normal;overflow-wrap:anywhere;max-widt
 .foot .footer-unit{white-space:nowrap;min-width:0}
 .foot .footer-top{justify-self:end;white-space:nowrap}
 @media(max-width:900px){.foot{grid-template-columns:1fr;justify-items:start;row-gap:.5rem;padding:1.2rem 1.5rem}.foot .footer-unit{white-space:normal}.foot .footer-top{justify-self:start}}
+
+/* Footer must remain a SINGLE line on every viewport. Scroll horizontally only if extremely narrow. */
+footer{overflow-x:auto}
+footer .foot{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:1.25rem!important;width:100%!important;max-width:none!important;min-width:max-content!important;padding:.85rem 1.2rem!important;min-height:3.6rem!important;font-size:clamp(11px,1.02vw,15px)!important;letter-spacing:0!important;line-height:1.35!important}
+footer .foot .footer-unit,footer .foot .footer-top{white-space:nowrap!important;flex:none!important}
+footer .foot .footer-top{margin-left:auto!important}
