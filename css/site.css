@@ -213,3 +213,11 @@ footer{overflow-x:auto}
 footer .foot{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;justify-content:space-between!important;align-items:center!important;gap:1.25rem!important;width:100%!important;max-width:none!important;min-width:max-content!important;padding:.85rem 1.2rem!important;min-height:3.6rem!important;font-size:clamp(11px,1.02vw,15px)!important;letter-spacing:0!important;line-height:1.35!important}
 footer .foot .footer-unit,footer .foot .footer-top{white-space:nowrap!important;flex:none!important}
 footer .foot .footer-top{margin-left:auto!important}
+
+/* Canonical footer layout, identical on all pages */
+footer{overflow-x:auto!important;padding:0!important}
+footer .foot{box-sizing:border-box!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:flex-start!important;gap:12px!important;width:100%!important;max-width:none!important;min-width:max-content!important;min-height:56px!important;margin:0!important;padding:12px 20px!important;font-family:Huninn,sans-serif!important;font-size:14px!important;font-weight:400!important;line-height:1.35!important;letter-spacing:0!important;text-align:left!important}
+footer .foot .footer-unit,footer .foot .footer-separator,footer .foot .footer-top{display:inline-block!important;flex:0 0 auto!important;white-space:nowrap!important;font:inherit!important;line-height:inherit!important;letter-spacing:inherit!important}
+footer .foot .footer-separator{opacity:.8!important}
+footer .foot .footer-top{margin-left:auto!important}
+footer .foot .footer-top button,footer .foot .footer-top a{font:inherit!important;white-space:nowrap!important;padding:0!important;margin:0!important;background:transparent!important;border:0!important;color:inherit!important;text-decoration:none!important}
