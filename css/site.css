@@ -201,3 +201,9 @@ dialog .pill[href^="mailto:"]{white-space:normal;overflow-wrap:anywhere;max-widt
 }
 
 .geography [data-name]:not(.active):hover{fill:#ffdb91}
+
+/* Shared footer: executing unit | funding unit | back to top */
+.foot{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;align-items:center;column-gap:2rem;min-height:6.65rem!important;padding-top:1rem;padding-bottom:1rem}
+.foot .footer-unit{white-space:nowrap;min-width:0}
+.foot .footer-top{justify-self:end;white-space:nowrap}
+@media(max-width:900px){.foot{grid-template-columns:1fr;justify-items:start;row-gap:.5rem;padding:1.2rem 1.5rem}.foot .footer-unit{white-space:normal}.foot .footer-top{justify-self:start}}
