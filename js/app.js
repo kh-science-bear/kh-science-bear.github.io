@@ -207,6 +207,6 @@ document.addEventListener('click',e=>{
     default:info(k)
   }
 })
-$('.foot').innerHTML='<span class="footer-unit">'+esc(D.sponsors[1])+'</span><span class="footer-unit">'+esc(D.sponsors[0])+'</span><span class="footer-top">'+button('top','回到頂端 ↑','')+'</span>'
+$('.foot').innerHTML='<span class="footer-unit">'+esc(D.sponsors[1])+'</span><span class="footer-separator" aria-hidden="true">|</span><span class="footer-unit">'+esc(D.sponsors[0])+'</span><span class="footer-top">'+button('top','回到頂端 ↑','')+'</span>'
 window.addEventListener('hashchange',render)
 render()
