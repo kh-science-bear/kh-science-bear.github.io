@@ -148,11 +148,11 @@ const photos=x=>x.photos?.length?`<div class="photos">${x.photos.map((p,i)=>`<a 
 function render(){
   dialog.close()
   const hash=location.hash.slice(1)
-  if(hash==='about'){location.replace('about.html');return}
+  if(hash==='about'){location.replace('about.html?v=3110a833');return}
   page=Object.hasOwn(intro,hash)?hash:'home'
   document.body.className='flex flex-col min-h-screen '+page
   document.title=pages[page]+'｜高雄市科普教育資源共享平台'
-  $('nav').innerHTML=Object.entries(pages).map(([k,label])=>`<a class="flex items-center" href="${k==='about'?'about.html':'#'+k}" ${k===page?'aria-current="page"':''}><img src="assets/nav/${k}.webp" alt="">${label}</a>`).join('')
+  $('nav').innerHTML=Object.entries(pages).map(([k,label])=>`<a class="flex items-center" href="${k==='about'?'about.html?v=3110a833':'#'+k}" ${k===page?'aria-current="page"':''}><img src="assets/nav/${k}.webp" alt="">${label}</a>`).join('')
   $('main').innerHTML=hero()+(page==='home'?homeView():page==='map'?mapView():catalog())
   if(page==='map'){
     records()
