@@ -139,6 +139,12 @@ function records(){
   $('#records').innerHTML=`<h2>${esc(district)} │ 夥伴學校活動紀錄</h2>`+(items.map((r,i)=>button('record:'+i,
     `<strong><span>${esc(r.school)}</span>${esc(r.title)}</strong><span>🏅 科普領航教師　 ${esc(r.teachers)}老師</span><span>${icon('date')} ${esc(r.date)}　 │　 ${r.count} 人次</span>${arrow}`,'record text-left w-full relative')).join('')||`<p class="empty">${year} 年度此區尚無活動紀錄</p>`)
 }
+const logLabels={place:'活動地點',target:'實施對象',science:'科學原理',link:'課程連結',activity:'活動內容',feedback:'學生回饋',reflection:'教師心得'}
+const logView=x=>Object.entries(logLabels).map(([k,label])=>{
+  const v=x.log?.[k]
+  return v?.length?`<h3>${label}</h3>`+(Array.isArray(v)?`<ul>${v.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>`:'<p>'+esc(v)+'</p>'):''
+}).join('')
+const photos=x=>x.photos?.length?`<div class="photos">${x.photos.map((p,i)=>`<a href="${esc(p)}" target="_blank" rel="noopener"><img src="${esc(p)}" alt="${esc(x.school)}活動照片 ${i+1}，點選看大圖"></a>`).join('')}</div>`:''
 function render(){
   dialog.close()
   const hash=location.hash.slice(1)
@@ -196,7 +202,7 @@ document.addEventListener('click',e=>{
     case 'apply':detail(x.title+'｜提出申請','<p>'+esc(D.rules)+'</p>'+(link(x.apply||D.apply,'前往申請表單')||'<p>申請表單尚未開放，目前無法送出申請。</p>'));break
     case 'partner':partner();break
     case 'place':district=i;$('#district').value=i;records();$('#records').scrollIntoView({block:'nearest',behavior:'smooth'});break
-    case 'record':detail(x.school+'｜'+x.title,`<p>${year} 年度・${esc(x.district)}・${x.count} 人次</p><p>${esc(x.date)}</p><p>科普領航教師　${esc(x.teachers)}老師</p>${link(x.url,'活動紀錄')}`);break
+    case 'record':detail(x.school+'｜'+x.title,`<p>${year} 年度・${esc(x.district)}・${x.count} 人次</p><p>${esc(x.date)}</p><p>科普領航教師　${esc(x.teachers)}老師</p>${photos(x)}<div class="log">${logView(x)}</div>${link(x.url,'活動紀錄')}`);break
     default:info(k)
   }
 })

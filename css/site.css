@@ -83,6 +83,7 @@ body.map nav{height:6.1rem}
 .record{padding:1.8rem 6.5rem 1rem 2rem;font-size:2.32rem;line-height:1.4}
 .record+.record{border-top:.18rem solid #9eaee5}
 .record strong{display:flex;align-items:center;font-size:3.65rem;text-align:left;padding-left:6rem;gap:6rem}
+.record strong span{flex-shrink:0}
 .record>span{display:block;padding-left:6rem}
 .record>.icon{position:absolute;right:1rem;top:45%}
 .map .foot{min-height:7.6rem}
@@ -91,7 +92,13 @@ dialog::backdrop{background:#001d20a8}
 .close{position:absolute;right:16px;top:10px;font-size:32px;width:42px}
 article h2{font-size:1.45em;line-height:1.35;padding-right:30px;font-weight:400}
 article img{width:100%;height:24vh;object-fit:contain;margin-top:12px}
+article .photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+article .photos img{height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin:0}
 article p,article h3,article .pill{margin-top:16px}
+article .log h3{display:table;background:var(--mint);border-radius:99px;padding:2px 16px;margin-top:22px}
+article .log p{margin-top:8px}
+article .log ul{list-style:disc;padding-left:1.4em;margin-top:8px}
+article .log li+li{margin-top:6px}
 article .pill{min-height:44px}
 @media(max-width:767px){
  :root{font-size:clamp(8px,2.55vw,14px)}
