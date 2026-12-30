@@ -134,6 +134,8 @@ function partner(){
 }
 function records(){
   items=D.records.filter(r=>r.year===year&&r.district===district)
+  const covered=new Set(D.records.filter(r=>r.year===year).map(r=>r.district))
+  document.querySelectorAll('.geography [data-name]').forEach(p=>p.classList.toggle('no-record',!covered.has(p.dataset.name)))
   showPlace(district)
   document.querySelectorAll('.districts button').forEach(b=>b.setAttribute('aria-pressed',b.title===district))
   $('#records').innerHTML=`<h2>${esc(district)} │ 夥伴學校活動紀錄</h2>`+(items.map((r,i)=>button('record:'+i,
