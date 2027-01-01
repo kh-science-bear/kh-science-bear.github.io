@@ -169,6 +169,7 @@ h2{font-weight:400;}
 .geography text{font-size:29px;letter-spacing:6px;fill:#406474}
 .geography [data-name]{stroke:white;stroke-width:1.5;fill:#7ee3ae;fill-rule:evenodd;cursor:pointer}
 .geography [data-name]:nth-of-type(3n){fill:#6bdba7}
+.geography [data-name].no-record{fill:#d9dddb}
 .geography [data-name].active{fill:#ffad36;stroke:#b95509}
 #marker{fill:#eb5400;stroke:white;stroke-width:3}
 #map-label{position:absolute;top:6%;left:6%;background:white;border-radius:3rem;padding:.45rem 1.6rem;font-size:2.3rem;box-shadow:0 3px 10px #00453615;pointer-events:none}

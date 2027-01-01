@@ -134,12 +134,14 @@ function partner(){
 }
 function records(){
   items=D.records.filter(r=>r.year===year&&r.district===district)
+  const covered=new Set(D.records.filter(r=>r.year===year).map(r=>r.district))
+  document.querySelectorAll('.geography [data-name]').forEach(p=>p.classList.toggle('no-record',!covered.has(p.dataset.name)))
   showPlace(district)
   document.querySelectorAll('.districts button').forEach(b=>b.setAttribute('aria-pressed',b.title===district))
   $('#records').innerHTML=`<h2>${esc(district)} │ 夥伴學校活動紀錄</h2>`+(items.map((r,i)=>button('record:'+i,
     `<strong><span>${esc(r.school)}</span>${esc(r.title)}</strong><span>🏅 科普領航教師　 ${esc(r.teachers)}老師</span><span>${icon('date')} ${esc(r.date)}　 │　 ${r.count} 人次</span>${arrow}`,'record text-left w-full relative')).join('')||`<p class="empty">${year} 年度此區尚無活動紀錄</p>`)
 }
-const logLabels={place:'活動地點',target:'實施對象',science:'科學原理',link:'課程連結',activity:'活動內容',feedback:'學生回饋',reflection:'教師心得'}
+const logLabels={place:'活動地點',target:'實施對象',science:'科學原理',link:'課程連結',activity:'活動內容'}
 const logView=x=>Object.entries(logLabels).map(([k,label])=>{
   const v=x.log?.[k]
   return v?.length?`<h3>${label}</h3>`+(Array.isArray(v)?`<ul>${v.map(s=>'<li>'+esc(s)+'</li>').join('')}</ul>`:'<p>'+esc(v)+'</p>'):''
