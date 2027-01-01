@@ -6,7 +6,7 @@ record.json（UTF-8）：
 {"source": "<Drive 檔案 ID>", "slug": "dingjin",
  "record": {"year":114,"district":"三民區","school":"鼎金國中","title":"…","teachers":"張喦升",
             "date":"114 年 12 月 19 日","count":147,"url":"",
-            "log":{"place":"…","target":"…","science":["…"],"link":"…","activity":["…"],"feedback":["…"],"reflection":["…"]}},
+            "log":{"place":"…","target":"…","science":["…"],"link":"…","activity":["…"]}},
  "photos": ["C:/…/03.png", {"path": "C:/…/06.png", "ratio": [4, 3]}]}
 log 的各項都可省略，值為文字或文字清單。
 "update": true 可更新既有紀錄：record 只需 year、district、school 與要改的欄位；已有照片時省略 photos。
@@ -27,7 +27,7 @@ DATA = ROOT / 'js/data.js'
 PHOTOS = ROOT / 'assets/records'
 IMPORTED = ROOT / 'tools/imported.json'
 TYPES = {'year': int, 'district': str, 'school': str, 'title': str, 'teachers': str, 'date': str, 'count': int, 'url': str}
-LOG = ('place', 'target', 'science', 'link', 'activity', 'feedback', 'reflection')
+LOG = ('place', 'target', 'science', 'link', 'activity')
 ident = lambda r: tuple(r.get(k) for k in ('year', 'district', 'school'))
 
 
